@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CodeSpare · 代码对比工具</title>
+  <meta name="description" content="纯本地运行的代码 / 文本对比工具：并排与统一视图、字符级行内高亮、统一补丁导出，数据不上传。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b82f6'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23ffffff'%3E%E2%87%84%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">⇄</div>
+      <div class="brand-text">
+        <h1>CodeSpare</h1>
+        <p>本地代码对比工具 · 数据不上传</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="hint">Ctrl / ⌘ + Enter 重新对比</span>
+      <button type="button" class="btn ghost" id="btnSample">加载示例</button>
+      <button type="button" class="btn ghost" id="btnSwap">交换两侧</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="editors">
+      <article class="pane" data-side="a">
+        <div class="pane-head">
+          <span class="dot dot-a"></span>
+          <span class="file-name" id="nameA">原始文本</span>
+          <span class="line-count" id="countA">0 行</span>
+          <div class="pane-actions">
+            <button type="button" class="btn mini" data-action="open" data-side="a">打开文件</button>
+            <button type="button" class="btn mini" data-action="clear" data-side="a">清空</button>
+          </div>
+        </div>
+        <div class="pane-body">
+          <div class="gutter" aria-hidden="true"><div class="gutter-lines" id="gutterA"></div></div>
+          <textarea id="inputA" spellcheck="false" autocomplete="off" autocapitalize="off"
+            aria-label="原始文本输入区" placeholder="粘贴原始代码，或把文件拖到这里…"></textarea>
+          <input type="file" id="fileA" hidden />
+        </div>
+      </article>
+
+      <article class="pane" data-side="b">
+        <div class="pane-head">
+          <span class="dot dot-b"></span>
+          <span class="file-name" id="nameB">对比文本</span>
+          <span class="line-count" id="countB">0 行</span>
+          <div class="pane-actions">
+            <button type="button" class="btn mini" data-action="open" data-side="b">打开文件</button>
+            <button type="button" class="btn mini" data-action="clear" data-side="b">清空</button>
+          </div>
+        </div>
+        <div class="pane-body">
+          <div class="gutter" aria-hidden="true"><div class="gutter-lines" id="gutterB"></div></div>
+          <textarea id="inputB" spellcheck="false" autocomplete="off" autocapitalize="off"
+            aria-label="对比文本输入区" placeholder="粘贴对比代码，或把文件拖到这里…"></textarea>
+          <input type="file" id="fileB" hidden />
+        </div>
+      </article>
+    </section>
+
+    <section class="toolbar">
+      <div class="options">
+        <label class="check"><input type="checkbox" id="optWhitespace" /> <span>忽略空白</span></label>
+        <label class="check"><input type="checkbox" id="optCase" /> <span>忽略大小写</span></label>
+        <label class="check"><input type="checkbox" id="optHideEqual" /> <span>隐藏相同行</span></label>
+      </div>
+      <div class="segmented" id="viewToggle" role="group" aria-label="视图模式">
+        <button type="button" data-view="split" class="active">并排</button>
+        <button type="button" data-view="unified">统一</button>
+      </div>
+    </section>
+
+    <section class="result">
+      <div class="result-head">
+        <div class="stats">
+          <span class="stat add" id="statAdd">+0</span>
+          <span class="stat del" id="statDel">−0</span>
+          <span class="stat same" id="statSame">0 行相同</span>
+          <span class="stat note" id="statNote"></span>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn ghost" id="btnCopy">复制补丁</button>
+          <button type="button" class="btn primary" id="btnPatch">导出 .patch</button>
+        </div>
+      </div>
+      <div class="diff-scroll" id="diffView"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/diff.js"></script>
+  <script src="js/sample.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
